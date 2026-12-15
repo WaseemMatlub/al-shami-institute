@@ -288,3 +288,31 @@ dialog.player::backdrop{background:rgba(20,18,16,.82)}
 @media (max-width:960px){.books{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.isnad{grid-template-columns:1fr}.isnad > div,.isnad > div + div{padding:1.25rem 0 0;border-left:0}}
 @media (max-width:480px){.books{grid-template-columns:1fr}}
+
+/* ---------- White page variant (About) ---------- */
+.books{grid-template-columns:repeat(3,1fr)}
+@media (max-width:960px){.books{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.books{grid-template-columns:1fr}}
+.page-white main{background:#fff}
+.page-white .page-hero,
+.page-white .section,
+.page-white .section--white,
+.page-white .section--dark{background:#fff;color:var(--basalt)}
+.page-white .page-hero{border-bottom:0}
+.page-white .page-hero h1,
+.page-white .section--dark h2,
+.page-white .section--dark h3{color:var(--basalt)}
+.page-white .page-hero p,
+.page-white .section--dark p,
+.page-white .section--dark .section-head p{color:var(--muted)}
+.page-white .page-hero .ar-title{color:var(--pomegranate)}
+.page-white .on-dark .btn-ghost{color:var(--basalt)}
+.page-white .on-dark .btn-ghost:hover{background:var(--basalt);color:#fff;border-color:var(--basalt)}
+.page-white .section + .section{border-top:1px solid var(--stone-2)}
+.page-white .isnad{border-top-color:var(--pomegranate)}
+.page-white .isnad h3{color:var(--pomegranate)!important}
+.page-white .isnad > div + div{border-left-color:var(--stone-2)}
+.page-white .isnad li{color:var(--basalt);border-bottom-color:var(--stone-2)}
+.page-white .books{background:var(--stone-2);border-color:var(--stone-2)}
+.page-white .books li{background:#fff;color:var(--muted)}
+.page-white .books .ar{color:var(--pomegranate)}
