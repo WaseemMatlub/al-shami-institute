@@ -1,7 +1,7 @@
 /*
   RECORDINGS LIBRARY — add one entry per lesson. Newest first.
 
-  subject: "quran" | "tajweed" | "aqeedah" | "fiqh" | "seerah" | "akhlaq" | "nasheed"
+  subject: "quran" | "tajweed" | "arabic" | "aqeedah" | "fiqh" | "seerah" | "akhlaq" | "nasheed"
   Use EITHER youtubeId (the part after watch?v=, works for unlisted videos too)
   OR src (a video file path inside /assets/video/).
 

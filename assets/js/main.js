@@ -73,7 +73,7 @@
   var grid = $("[data-recordings]");
   if (grid) {
     var recs = (window.RECORDINGS || []).slice();
-    var names = { quran: "Qur'an", tajweed: "Tajweed", aqeedah: "Aqeedah", fiqh: "Hanafi Fiqh", seerah: "Seerah", akhlaq: "Akhlaq", nasheed: "Maqamat & Nasheed" };
+    var names = { quran: "Qur'an", tajweed: "Tajweed", arabic: "Fusha Arabic", aqeedah: "Aqeedah", fiqh: "Hanafi Fiqh", seerah: "Seerah", akhlaq: "Akhlaq", nasheed: "Maqamat & Nasheed" };
     var active = "all", q = "";
     var params = new URLSearchParams(location.search);
     if (params.get("subject") && names[params.get("subject")]) active = params.get("subject");
