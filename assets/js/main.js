@@ -170,3 +170,19 @@
     });
   }
 })();
+
+/* Autoplaying class video: muted by default (browsers block sound on autoplay) */
+(function () {
+  document.querySelectorAll(".autoplay-video").forEach(function (box) {
+    var v = box.querySelector("video"), b = box.querySelector(".sound-toggle");
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { threshold: .25 }).observe(v);
+    }
+    if (b) b.addEventListener("click", function () {
+      v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
+      b.setAttribute("aria-pressed", v.muted ? "false" : "true");
+      b.textContent = v.muted ? "Turn sound on" : "Turn sound off";
+    });
+  });
+})();
