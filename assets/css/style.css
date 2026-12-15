@@ -289,30 +289,75 @@ dialog.player::backdrop{background:rgba(20,18,16,.82)}
 @media (max-width:860px){.isnad{grid-template-columns:1fr}.isnad > div,.isnad > div + div{padding:1.25rem 0 0;border-left:0}}
 @media (max-width:480px){.books{grid-template-columns:1fr}}
 
-/* ---------- White page variant (About) ---------- */
 .books{grid-template-columns:repeat(3,1fr)}
 @media (max-width:960px){.books{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.books{grid-template-columns:1fr}}
-.page-white main{background:#fff}
-.page-white .page-hero,
-.page-white .section,
-.page-white .section--white,
-.page-white .section--dark{background:#fff;color:var(--basalt)}
-.page-white .page-hero{border-bottom:0}
-.page-white .page-hero h1,
-.page-white .section--dark h2,
-.page-white .section--dark h3{color:var(--basalt)}
-.page-white .page-hero p,
-.page-white .section--dark p,
-.page-white .section--dark .section-head p{color:var(--muted)}
-.page-white .page-hero .ar-title{color:var(--pomegranate)}
-.page-white .on-dark .btn-ghost{color:var(--basalt)}
-.page-white .on-dark .btn-ghost:hover{background:var(--basalt);color:#fff;border-color:var(--basalt)}
-.page-white .section + .section{border-top:1px solid var(--stone-2)}
-.page-white .isnad{border-top-color:var(--pomegranate)}
-.page-white .isnad h3{color:var(--pomegranate)!important}
-.page-white .isnad > div + div{border-left-color:var(--stone-2)}
-.page-white .isnad li{color:var(--basalt);border-bottom-color:var(--stone-2)}
-.page-white .books{background:var(--stone-2);border-color:var(--stone-2)}
-.page-white .books li{background:#fff;color:var(--muted)}
-.page-white .books .ar{color:var(--pomegranate)}
+
+/* =====================================================================
+   ALL-WHITE THEME — overrides the dark bands above
+   ===================================================================== */
+body,main{background:#fff}
+.hero,.page-hero,.section,.section--white,.section--dark,.verse{background:#fff;color:var(--basalt)}
+.section + .section{border-top:1px solid var(--stone-2)}
+.page-hero h1,.section--dark h2,.section--dark h3,.verse{color:var(--basalt)}
+.page-hero p,.section--dark p,.section--dark .section-head p{color:var(--muted)}
+.page-hero .ar-title{color:var(--pomegranate)}
+.page-hero{padding-bottom:clamp(2rem,4vw,3rem)}
+.verse .ar{color:var(--pomegranate)}
+.verse p{color:var(--basalt)}
+.verse cite{color:var(--muted);opacity:1}
+.ablaq{background:repeating-linear-gradient(90deg,var(--basalt) 0 56px,#fff 56px 112px)}
+
+/* header */
+.site-header{background:#fff;color:var(--basalt);border-bottom:1px solid var(--stone-2)}
+.brand,.brand:hover{color:var(--basalt)}
+.brand-name small{color:var(--pomegranate)}
+.nav a{color:var(--basalt);background:none!important;position:relative}
+.nav a:hover{color:var(--basalt)}
+.nav a[aria-current="page"]{box-shadow:none}
+.nav-toggle{color:var(--basalt);border-color:var(--stone-2)}
+@media (max-width:860px){.nav{background:#fff;border-top:1px solid var(--stone-2);border-bottom:1px solid var(--stone-2)}}
+
+/* ways, isnad, books on white */
+.ways{border-color:var(--stone-2)}
+.way{border-color:var(--stone-2)!important}
+.way .tag{color:var(--pomegranate)}
+.isnad{border-top-color:var(--pomegranate)}
+.isnad h3{color:var(--pomegranate)!important}
+.isnad > div + div{border-left-color:var(--stone-2)}
+.isnad li{color:var(--basalt);border-bottom-color:var(--stone-2)}
+.books{background:var(--stone-2);border-color:var(--stone-2)}
+.books li{background:#fff;color:var(--muted)}
+.books .ar{color:var(--pomegranate)}
+.empty,.section--dark .empty{background:#fff;border-color:var(--stone-2)}
+.subjects li,.creds li{border-color:var(--stone-2)}
+.meta-list li{background:#fff}
+.filters button,.search,.schedule{background:#fff}
+
+/* footer */
+.site-footer{background:#fff;color:var(--muted);border-top:0}
+.site-footer h4{color:var(--basalt)}
+.site-footer a{color:var(--basalt)}
+.site-footer a:hover{color:var(--pomegranate)}
+.footer-base{border-top-color:var(--stone-2)}
+
+/* ---------- Buttons: red line sweeps across the bottom ---------- */
+.btn,.on-dark .btn-ghost{position:relative;overflow:hidden;transition:background-color .25s ease,color .25s ease}
+.btn-primary,.nav .nav-cta{background:var(--basalt);color:#fff;border-color:var(--basalt)}
+.btn-primary:hover,.btn-primary:focus-visible,.nav .nav-cta:hover{background:var(--basalt);color:#fff}
+.btn-ghost,.on-dark .btn-ghost{background:#fff;color:var(--basalt);border-color:var(--basalt)}
+.btn-ghost:hover,.btn-ghost:focus-visible,.on-dark .btn-ghost:hover{background:#fff;color:var(--pomegranate);border-color:var(--basalt)}
+.btn::after,.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--pomegranate);
+  transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.65,.05,.25,1)
+}
+.nav a::after{height:2px;left:.75rem;right:.75rem;bottom:.2rem}
+.btn:hover::after,.btn:focus-visible::after,.nav a:hover::after,.nav a:focus-visible::after,.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav .nav-cta{padding:.55rem 1rem}
+.nav .nav-cta::after{left:0;right:0;bottom:0;height:3px}
+.nav .nav-cta[aria-current="page"]::after{transform:scaleX(1)}
+.btn:active::after{background:var(--pomegranate-deep)}
+.player-close{position:relative}
+@media (prefers-reduced-motion:reduce){.btn::after,.nav a::after{transition:none}}
+.nav a[aria-current="page"]{color:var(--basalt)}
+.nav a.nav-cta,.nav a.nav-cta:hover,.nav a.nav-cta[aria-current="page"]{background:var(--basalt)!important;color:#fff}
