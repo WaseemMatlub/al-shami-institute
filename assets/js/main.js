@@ -1,0 +1,172 @@
+(function () {
+  "use strict";
+  var S = window.SITE || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  /* Mobile nav */
+  var toggle = $(".nav-toggle"), nav = $("#site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* Contact links filled from config; hide those not set */
+  var links = {
+    email: S.email ? "mailto:" + S.email : "",
+    whatsapp: S.whatsapp ? "https://wa.me/" + S.whatsapp.replace(/\D/g, "") : "",
+    instagram: S.instagram || "",
+    youtube: S.youtube || ""
+  };
+  $$("[data-link]").forEach(function (a) {
+    var k = a.getAttribute("data-link");
+    if (links[k]) {
+      a.href = links[k];
+      if (k !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+      if (a.hasAttribute("data-show-value")) a.textContent = k === "email" ? S.email : a.textContent;
+    } else {
+      var hideEl = a.closest("[data-hide-if-empty]") || a;
+      hideEl.hidden = true;
+    }
+  });
+
+  /* Year */
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* Timetable */
+  var sched = window.SCHEDULE || [];
+  $$("[data-schedule]").forEach(function (box) {
+    if (!sched.length) {
+      box.innerHTML = '<div class="empty"><h3>Class times are being set</h3><p>The first timetable will be published here soon. Send an enquiry and you will be told as soon as a place opens in the class you want.</p><a class="btn btn-primary" href="contact.html">Ask about a place</a></div>';
+      return;
+    }
+    var rows = sched.map(function (r) {
+      return "<tr><td>" + esc(r.day) + "</td><td>" + esc(r.time) + "</td><td><strong>" + esc(r.course) + "</strong>" + (r.level ? "<br><span class='form-note'>" + esc(r.level) + "</span>" : "") + "</td><td class='mode'>" + esc(r.mode) + "</td></tr>";
+    }).join("");
+    box.innerHTML = '<div class="table-scroll"><table class="schedule"><caption class="form-note" style="caption-side:bottom;text-align:left;padding-top:.75rem">All times are UK time.</caption><thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Where</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  });
+
+  /* Live page */
+  var live = $("[data-live]");
+  if (live) {
+    var L = S.live || {};
+    var status = $("[data-live-status]");
+    var html = "";
+    if (L.isLive && (L.youtubeChannelId || L.meetingUrl)) {
+      status.innerHTML = '<span class="dot on" aria-hidden="true"></span> Live now';
+      if (L.youtubeChannelId) {
+        html += '<div class="aspect"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(L.youtubeChannelId) + '" title="Live class" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+      }
+      if (L.nowTeaching) html += '<p style="margin-top:1rem"><strong>Now teaching:</strong> ' + esc(L.nowTeaching) + "</p>";
+      if (L.meetingUrl) html += '<div class="actions"><a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(L.meetingUrl) + '">' + esc(L.meetingLabel || "Join the class") + "</a></div>";
+    } else {
+      status.innerHTML = '<span class="dot" aria-hidden="true"></span> No class is live right now';
+      html = '<div class="empty"><h3>The next class will stream here</h3><p>When a lesson starts, the video and the link to join appear on this page. Check the timetable below, or catch up on past lessons in the recordings library.</p><div class="actions"><a class="btn btn-primary" href="recordings.html">Watch recordings</a><a class="btn btn-ghost" href="#timetable">See the timetable</a></div></div>';
+    }
+    live.innerHTML = html;
+  }
+
+  /* Recordings library */
+  var grid = $("[data-recordings]");
+  if (grid) {
+    var recs = (window.RECORDINGS || []).slice();
+    var names = { quran: "Qur'an", tajweed: "Tajweed", aqeedah: "Aqeedah", fiqh: "Hanafi Fiqh", seerah: "Seerah", akhlaq: "Akhlaq", nasheed: "Maqamat & Nasheed" };
+    var active = "all", q = "";
+    var params = new URLSearchParams(location.search);
+    if (params.get("subject") && names[params.get("subject")]) active = params.get("subject");
+
+    var filters = $("[data-filters]");
+    var subjects = ["all"].concat(Object.keys(names));
+    filters.innerHTML = subjects.map(function (s) {
+      return '<button type="button" data-f="' + s + '" aria-pressed="' + (s === active) + '">' + (s === "all" ? "All subjects" : names[s]) + "</button>";
+    }).join("");
+    filters.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      active = b.getAttribute("data-f");
+      $$("button", filters).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+    var search = $("[data-search]");
+    if (search) search.addEventListener("input", function () { q = search.value.trim().toLowerCase(); render(); });
+
+    function thumb(r) {
+      if (r.poster) return r.poster;
+      if (r.youtubeId) return "https://i.ytimg.com/vi/" + encodeURIComponent(r.youtubeId) + "/hqdefault.jpg";
+      return "assets/img/class-poster.jpg";
+    }
+    function fmtDate(d) {
+      try { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; }
+    }
+    function render() {
+      var list = recs.filter(function (r) {
+        if (active !== "all" && r.subject !== active) return false;
+        if (q && (r.title + " " + (r.description || "")).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>No recordings in ' + esc(active === "all" ? "this search" : names[active]) + ' yet</h3><p>New lessons are added after each class. Try another subject, or join the next class live.</p><a class="btn btn-ghost" href="live.html">Go to live classes</a></div>';
+        return;
+      }
+      grid.innerHTML = list.map(function (r) {
+        var i = recs.indexOf(r);
+        return '<button class="rec" type="button" data-i="' + i + '"><div class="rec-thumb"><img loading="lazy" src="' + esc(thumb(r)) + '" alt=""><span class="play" aria-hidden="true"></span>' + (r.duration ? '<span class="len">' + esc(r.duration) + "</span>" : "") + '</div><h3>' + esc(r.title) + '</h3><div class="rec-meta">' + esc(names[r.subject] || "") + (r.date ? " · " + esc(fmtDate(r.date)) : "") + "</div>" + (r.description ? '<p class="rec-meta" style="margin-top:.35rem">' + esc(r.description) + "</p>" : "") + "</button>";
+      }).join("");
+    }
+    render();
+
+    var dlg = $("dialog.player"), body = $(".player-body", dlg), title = $(".player-bar h3", dlg);
+    grid.addEventListener("click", function (e) {
+      var b = e.target.closest(".rec"); if (!b) return;
+      var r = recs[+b.getAttribute("data-i")];
+      title.textContent = r.title;
+      if (r.youtubeId) {
+        body.innerHTML = '<div class="aspect"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(r.youtubeId) + '?autoplay=1&rel=0" title="' + esc(r.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+      } else {
+        body.innerHTML = '<video controls autoplay playsinline preload="metadata" poster="' + esc(r.poster || "") + '"><source src="' + esc(r.src) + '" type="video/mp4"></video>';
+      }
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    function closeDlg() { body.innerHTML = ""; if (dlg.open) dlg.close(); }
+    $(".player-close", dlg).addEventListener("click", closeDlg);
+    dlg.addEventListener("close", function () { body.innerHTML = ""; });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+  }
+
+  /* Enquiry form */
+  var form = $("form[data-enquiry]");
+  if (form) {
+    var pre = new URLSearchParams(location.search).get("course");
+    if (pre) $$('input[name="courses"]', form).forEach(function (c) { if (c.value.toLowerCase().indexOf(pre.toLowerCase()) === 0) c.checked = true; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = $(".form-status", form.parentNode);
+      var fd = new FormData(form);
+      var courses = fd.getAll("courses").join(", ");
+      if (!courses) { out.textContent = "Choose at least one subject so the right class can be suggested."; out.className = "form-status show"; return; }
+      if (S.formspreeId) {
+        fetch("https://formspree.io/f/" + encodeURIComponent(S.formspreeId), { method: "POST", body: fd, headers: { Accept: "application/json" } })
+          .then(function (r) {
+            if (!r.ok) throw new Error();
+            form.reset();
+            out.textContent = "Enquiry sent. You will get a reply by email or WhatsApp, usually within two days.";
+            out.className = "form-status show";
+          })
+          .catch(function () {
+            out.textContent = "The enquiry did not send. Check your connection and try again, or message on WhatsApp.";
+            out.className = "form-status show";
+          });
+      } else if (S.email) {
+        var bodyTxt = "Name: " + fd.get("name") + "\nEmail: " + fd.get("email") + "\nPhone: " + (fd.get("phone") || "") + "\nFor: " + fd.get("who") + "\nSubjects: " + courses + "\nHow: " + fd.get("mode") + "\n\n" + (fd.get("message") || "");
+        location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent("Class enquiry – " + courses) + "&body=" + encodeURIComponent(bodyTxt);
+        out.textContent = "Your email app has opened with the enquiry filled in. Press send to finish.";
+        out.className = "form-status show";
+      } else {
+        out.textContent = "Online enquiries are being set up. Please check back shortly.";
+        out.className = "form-status show";
+      }
+    });
+  }
+})();
