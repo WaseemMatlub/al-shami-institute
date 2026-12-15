@@ -1,6 +1,14 @@
 (function () {
   "use strict";
   var S = window.SITE || {};
+  var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var ICON = {
+    clock: svg('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+    live: svg('<circle cx="12" cy="12" r="2.5"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>'),
+    play: svg('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>')
+  };
+  var header = document.querySelector(".site-header");
+  if (header) { var onS = function () { header.classList.toggle("scrolled", window.scrollY > 8); }; onS(); window.addEventListener("scroll", onS, { passive: true }); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
@@ -11,6 +19,7 @@
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
     });
   }
 
@@ -40,7 +49,7 @@
   var sched = window.SCHEDULE || [];
   $$("[data-schedule]").forEach(function (box) {
     if (!sched.length) {
-      box.innerHTML = '<div class="empty"><h3>Class times are being set</h3><p>The first timetable will be published here soon. Send an enquiry and you will be told as soon as a place opens in the class you want.</p><a class="btn btn-primary" href="contact.html">Ask about a place</a></div>';
+      box.innerHTML = '<div class="empty"><div class="ic">' + ICON.clock + '</div><h3>New timetable coming soon</h3><p>Class times are being finalised. Send an enquiry and you will be told as soon as a place opens in the class you want.</p><div class="actions"><a class="btn btn-primary" href="contact.html">Reserve a place</a></div></div>';
       return;
     }
     var rows = sched.map(function (r) {
@@ -63,8 +72,8 @@
       if (L.nowTeaching) html += '<p style="margin-top:1rem"><strong>Now teaching:</strong> ' + esc(L.nowTeaching) + "</p>";
       if (L.meetingUrl) html += '<div class="actions"><a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(L.meetingUrl) + '">' + esc(L.meetingLabel || "Join the class") + "</a></div>";
     } else {
-      status.innerHTML = '<span class="dot" aria-hidden="true"></span> No class is live right now';
-      html = '<div class="empty"><h3>The next class will stream here</h3><p>When a lesson starts, the video and the link to join appear on this page. Check the timetable below, or catch up on past lessons in the recordings library.</p><div class="actions"><a class="btn btn-primary" href="recordings.html">Watch recordings</a><a class="btn btn-ghost" href="#timetable">See the timetable</a></div></div>';
+      status.innerHTML = '<span class="dot" aria-hidden="true"></span> Offline';
+      html = '<div class="empty"><div class="ic">' + ICON.live + '</div><h3>No class is live right now</h3><p>When a lesson starts, the video and the link to join appear here. Check the timetable below, or catch up on past lessons.</p><div class="actions"><a class="btn btn-primary" href="recordings.html">Watch recordings</a><a class="btn btn-ghost" href="#timetable">See timetable</a></div></div>';
     }
     live.innerHTML = html;
   }
@@ -107,7 +116,7 @@
         return true;
       });
       if (!list.length) {
-        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>No recordings in ' + esc(active === "all" ? "this search" : names[active]) + ' yet</h3><p>New lessons are added after each class. Try another subject, or join the next class live.</p><a class="btn btn-ghost" href="live.html">Go to live classes</a></div>';
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ic">' + ICON.play + '</div><h3>No ' + esc(active === "all" ? "matching" : names[active]) + ' lessons yet</h3><p>New lessons are added after each class. Try another subject, or join the next class live.</p><div class="actions"><a class="btn btn-ghost" href="live.html">Go to live classes</a></div></div>';
         return;
       }
       grid.innerHTML = list.map(function (r) {
@@ -182,7 +191,7 @@
     if (b) b.addEventListener("click", function () {
       v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
       b.setAttribute("aria-pressed", v.muted ? "false" : "true");
-      b.textContent = v.muted ? "Turn sound on" : "Turn sound off";
+      var t = b.querySelector("span"); if (t) t.textContent = v.muted ? "Sound on" : "Sound off";
     });
   });
 })();
