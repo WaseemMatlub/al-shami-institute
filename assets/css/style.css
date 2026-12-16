@@ -38,8 +38,9 @@ p{margin:0 0 1em}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
 .muted{color:var(--muted)}
 .lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--muted);max-width:56ch}
-.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:12px 16px;z-index:99;border-radius:8px}
-.skip:focus{left:16px;top:16px}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;top:0;inset-inline-start:0}
+.skip:focus{width:auto;height:auto;clip:auto;clip-path:none;overflow:visible;inset-inline-start:16px;top:16px;background:var(--ink);color:#fff;padding:12px 16px;z-index:99;border-radius:8px}
+html,body{overflow-x:clip}
 
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -405,3 +406,30 @@ dialog.player::backdrop{background:rgba(10,11,14,.78);backdrop-filter:blur(4px)}
 .plan .checks{margin-bottom:24px}
 .plan .btn{margin-top:auto;width:100%}
 @media (max-width:760px){.plans{grid-template-columns:1fr}}
+
+/* ---------- Language switch ---------- */
+.brand{margin-inline-end:auto}
+.lang-switch{order:3;display:inline-flex;align-items:center;font:600 14.5px var(--sans);color:var(--ink-2);text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);margin-inline-start:12px;white-space:nowrap}
+.lang-switch:hover{border-color:var(--ink);color:var(--ink)}
+.lang-switch[lang="ar"]{font-family:"IBM Plex Sans Arabic","Segoe UI",sans-serif}
+.nav-toggle{order:4;margin-inline-start:8px}
+.nav .nav-actions{margin-left:0;margin-inline-start:12px}
+@media (max-width:940px){.lang-switch{padding:9px 12px}}
+
+/* ---------- Arabic (right to left) ---------- */
+[dir="rtl"]{--serif:"Amiri",Georgia,serif;--sans:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+[dir="rtl"] body{line-height:1.8}
+[dir="rtl"] h1,[dir="rtl"] h2{font-weight:700;letter-spacing:0;line-height:1.35}
+[dir="rtl"] h1{font-size:clamp(38px,5vw,64px)}
+[dir="rtl"] h3{letter-spacing:0}
+[dir="rtl"] .brand-name{direction:ltr}
+[dir="rtl"] .float-card{left:auto;right:-28px}
+[dir="rtl"] .card .more svg,[dir="rtl"] .text-link svg{transform:scaleX(-1)}
+[dir="rtl"] a.card:hover .more svg{transform:scaleX(-1) translateX(3px)}
+[dir="rtl"] .search svg{left:auto;right:16px}
+[dir="rtl"] .search input{padding:14px 46px 14px 16px}
+[dir="rtl"] .rec-thumb .len{right:auto;left:10px}
+[dir="rtl"] .plan-price strong,[dir="rtl"] .price-strip strong,[dir="rtl"] .from-price strong,[dir="rtl"] .plan-rows strong{font-family:"Plus Jakarta Sans",sans-serif}
+[dir="rtl"] .faq summary::after{transform:rotate(45deg) translate(-3px,-3px)}
+@media (max-width:900px){[dir="rtl"] .float-card{right:16px}}
+.brand-name{white-space:nowrap}@media (max-width:420px){.brand-mark{height:42px}.brand-name{font-size:16px}.lang-switch{padding:8px 11px;font-size:13.5px}}

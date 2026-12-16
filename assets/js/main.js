@@ -11,6 +11,30 @@
   if (header) { var onS = function () { header.classList.toggle("scrolled", window.scrollY > 8); }; onS(); window.addEventListener("scroll", onS, { passive: true }); }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var AR = document.documentElement.lang === "ar";
+  var BASE = AR ? "../" : "";
+  var TR = {
+    "Close": "إغلاق", "Menu": "القائمة",
+    "New timetable coming soon": "الجدول الجديد قريباً",
+    "Class times are being finalised. Send an enquiry and you will be told as soon as a place opens in the class you want.": "يجري الآن تحديد مواعيد الدروس. أرسل استفساراً وسنُعلمك فور توفّر مكان في الدرس الذي تريده.",
+    "Reserve a place": "احجز مكانك", "All times are UK time.": "جميع الأوقات بتوقيت المملكة المتحدة.",
+    "Day": "اليوم", "Time": "الوقت", "Class": "الدرس", "Where": "المكان",
+    "Live now": "مباشر الآن", "Live class": "درس مباشر", "Now teaching:": "الدرس الحالي:", "Join the class": "انضم إلى الدرس", "Offline": "غير متصل",
+    "No class is live right now": "لا يوجد درس مباشر الآن",
+    "When a lesson starts, the video and the link to join appear here. Check the timetable below, or catch up on past lessons.": "عند بدء الدرس يظهر البث ورابط الانضمام هنا. اطّلع على الجدول أدناه، أو تابع الدروس السابقة.",
+    "Watch recordings": "شاهد التسجيلات", "See timetable": "اعرض الجدول",
+    "Qur'an": "القرآن الكريم", "Tajweed": "التجويد", "Fusha Arabic": "العربية الفصحى", "Aqeedah": "العقيدة", "Hanafi Fiqh": "الفقه الحنفي", "Seerah": "السيرة النبوية", "Akhlaq": "الأخلاق", "Maqamat & Nasheed": "المقامات والإنشاد", "Daf": "الدف",
+    "All subjects": "جميع المواد",
+    "New lessons are added after each class. Try another subject, or join the next class live.": "تُضاف دروس جديدة بعد كل درس. جرّب مادة أخرى، أو انضم إلى الدرس المباشر القادم.",
+    "Go to live classes": "انتقل إلى الدروس المباشرة",
+    "Choose at least one subject so the right class can be suggested.": "اختر مادة واحدة على الأقل لنقترح عليك الدرس المناسب.",
+    "Enquiry sent. You will get a reply by email or WhatsApp, usually within two days.": "تم إرسال استفسارك. سيصلك الرد عبر البريد الإلكتروني أو واتساب، عادةً خلال يومين.",
+    "The enquiry did not send. Check your connection and try again, or message on WhatsApp.": "لم يُرسَل الاستفسار. تحقّق من اتصالك وحاول مرة أخرى، أو راسلنا عبر واتساب.",
+    "Your email app has opened with the enquiry filled in. Press send to finish.": "فُتح تطبيق البريد وفيه استفسارك جاهزاً. اضغط «إرسال» لإتمامه.",
+    "Online enquiries are being set up. Please check back shortly.": "يجري إعداد الاستفسارات الإلكترونية. يرجى المحاولة لاحقاً."
+  };
+  function t(x) { return AR && TR[x] ? TR[x] : x; }
+  function asset(u) { return u && !/^(https?:)?\/\//.test(u) && u.charAt(0) !== "/" ? BASE + u : u; }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
 
   /* Mobile nav */
@@ -19,7 +43,7 @@
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "Close" : "Menu";
+      toggle.textContent = open ? t("Close") : t("Menu");
     });
   }
 
@@ -49,13 +73,13 @@
   var sched = window.SCHEDULE || [];
   $$("[data-schedule]").forEach(function (box) {
     if (!sched.length) {
-      box.innerHTML = '<div class="empty"><div class="ic">' + ICON.clock + '</div><h3>New timetable coming soon</h3><p>Class times are being finalised. Send an enquiry and you will be told as soon as a place opens in the class you want.</p><div class="actions"><a class="btn btn-primary" href="contact.html">Reserve a place</a></div></div>';
+      box.innerHTML = '<div class="empty"><div class="ic">' + ICON.clock + '</div><h3>' + t("New timetable coming soon") + '</h3><p>' + t("Class times are being finalised. Send an enquiry and you will be told as soon as a place opens in the class you want.") + '</p><div class="actions"><a class="btn btn-primary" href="contact.html">' + t("Reserve a place") + '</a></div></div>';
       return;
     }
     var rows = sched.map(function (r) {
       return "<tr><td>" + esc(r.day) + "</td><td>" + esc(r.time) + "</td><td><strong>" + esc(r.course) + "</strong>" + (r.level ? "<br><span class='form-note'>" + esc(r.level) + "</span>" : "") + "</td><td class='mode'>" + esc(r.mode) + "</td></tr>";
     }).join("");
-    box.innerHTML = '<div class="table-scroll"><table class="schedule"><caption class="form-note" style="caption-side:bottom;text-align:left;padding-top:.75rem">All times are UK time.</caption><thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Where</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    box.innerHTML = '<div class="table-scroll"><table class="schedule"><caption class="form-note" style="caption-side:bottom;text-align:start;padding-top:.75rem">' + t("All times are UK time.") + '</caption><thead><tr><th scope="col">' + t("Day") + '</th><th scope="col">' + t("Time") + '</th><th scope="col">' + t("Class") + '</th><th scope="col">' + t("Where") + '</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   });
 
   /* Hide sections that only make sense once a timetable exists */
@@ -85,15 +109,15 @@
     var status = $("[data-live-status]");
     var html = "";
     if (L.isLive && (L.youtubeChannelId || L.meetingUrl)) {
-      status.innerHTML = '<span class="dot on" aria-hidden="true"></span> Live now';
+      status.innerHTML = '<span class="dot on" aria-hidden="true"></span> ' + t("Live now");
       if (L.youtubeChannelId) {
-        html += '<div class="aspect"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(L.youtubeChannelId) + '" title="Live class" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+        html += '<div class="aspect"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(L.youtubeChannelId) + '" title="' + t("Live class") + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
       }
-      if (L.nowTeaching) html += '<p style="margin-top:1rem"><strong>Now teaching:</strong> ' + esc(L.nowTeaching) + "</p>";
-      if (L.meetingUrl) html += '<div class="actions"><a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(L.meetingUrl) + '">' + esc(L.meetingLabel || "Join the class") + "</a></div>";
+      if (L.nowTeaching) html += '<p style="margin-top:1rem"><strong>' + t("Now teaching:") + '</strong> ' + esc(L.nowTeaching) + "</p>";
+      if (L.meetingUrl) html += '<div class="actions"><a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc(L.meetingUrl) + '">' + esc(AR ? t("Join the class") : (L.meetingLabel || "Join the class")) + "</a></div>";
     } else {
-      status.innerHTML = '<span class="dot" aria-hidden="true"></span> Offline';
-      html = '<div class="empty"><div class="ic">' + ICON.live + '</div><h3>No class is live right now</h3><p>When a lesson starts, the video and the link to join appear here. Check the timetable below, or catch up on past lessons.</p><div class="actions"><a class="btn btn-primary" href="recordings.html">Watch recordings</a><a class="btn btn-ghost" href="#timetable">See timetable</a></div></div>';
+      status.innerHTML = '<span class="dot" aria-hidden="true"></span> ' + t("Offline");
+      html = '<div class="empty"><div class="ic">' + ICON.live + '</div><h3>' + t("No class is live right now") + '</h3><p>' + t("When a lesson starts, the video and the link to join appear here. Check the timetable below, or catch up on past lessons.") + '</p><div class="actions"><a class="btn btn-primary" href="recordings.html">' + t("Watch recordings") + '</a><a class="btn btn-ghost" href="#timetable">' + t("See timetable") + '</a></div></div>';
     }
     live.innerHTML = html;
   }
@@ -103,6 +127,7 @@
   if (grid) {
     var recs = (window.RECORDINGS || []).slice();
     var names = { quran: "Qur'an", tajweed: "Tajweed", arabic: "Fusha Arabic", aqeedah: "Aqeedah", fiqh: "Hanafi Fiqh", seerah: "Seerah", akhlaq: "Akhlaq", nasheed: "Maqamat & Nasheed", daf: "Daf" };
+    Object.keys(names).forEach(function (k) { names[k] = t(names[k]); });
     var active = "all", q = "";
     var params = new URLSearchParams(location.search);
     if (params.get("subject") && names[params.get("subject")]) active = params.get("subject");
@@ -110,7 +135,7 @@
     var filters = $("[data-filters]");
     var subjects = ["all"].concat(Object.keys(names));
     filters.innerHTML = subjects.map(function (s) {
-      return '<button type="button" data-f="' + s + '" aria-pressed="' + (s === active) + '">' + (s === "all" ? "All subjects" : names[s]) + "</button>";
+      return '<button type="button" data-f="' + s + '" aria-pressed="' + (s === active) + '">' + (s === "all" ? t("All subjects") : names[s]) + "</button>";
     }).join("");
     filters.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -122,12 +147,12 @@
     if (search) search.addEventListener("input", function () { q = search.value.trim().toLowerCase(); render(); });
 
     function thumb(r) {
-      if (r.poster) return r.poster;
+      if (r.poster) return asset(r.poster);
       if (r.youtubeId) return "https://i.ytimg.com/vi/" + encodeURIComponent(r.youtubeId) + "/hqdefault.jpg";
-      return "assets/img/class-poster.jpg";
+      return asset("assets/img/class-poster.jpg");
     }
     function fmtDate(d) {
-      try { return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; }
+      try { return new Date(d + "T12:00:00").toLocaleDateString(AR ? "ar" : "en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d; }
     }
     function render() {
       var list = recs.filter(function (r) {
@@ -136,7 +161,7 @@
         return true;
       });
       if (!list.length) {
-        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ic">' + ICON.play + '</div><h3>No ' + esc(active === "all" ? "matching" : names[active]) + ' lessons yet</h3><p>New lessons are added after each class. Try another subject, or join the next class live.</p><div class="actions"><a class="btn btn-ghost" href="live.html">Go to live classes</a></div></div>';
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ic">' + ICON.play + '</div><h3>' + (AR ? 'لا توجد دروس ' + (active === "all" ? "مطابقة" : "في " + esc(names[active])) + ' بعد' : 'No ' + esc(active === "all" ? "matching" : names[active]) + ' lessons yet') + '</h3><p>' + t("New lessons are added after each class. Try another subject, or join the next class live.") + '</p><div class="actions"><a class="btn btn-ghost" href="live.html">' + t("Go to live classes") + '</a></div></div>';
         return;
       }
       grid.innerHTML = list.map(function (r) {
@@ -154,7 +179,7 @@
       if (r.youtubeId) {
         body.innerHTML = '<div class="aspect"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(r.youtubeId) + '?autoplay=1&rel=0" title="' + esc(r.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
       } else {
-        body.innerHTML = '<video controls autoplay playsinline preload="metadata" poster="' + esc(r.poster || "") + '"><source src="' + esc(r.src) + '" type="video/mp4"></video>';
+        body.innerHTML = '<video controls autoplay playsinline preload="metadata" poster="' + esc(asset(r.poster || "")) + '"><source src="' + esc(asset(r.src)) + '" type="video/mp4"></video>';
       }
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     });
@@ -176,26 +201,26 @@
       var out = $(".form-status", form.parentNode);
       var fd = new FormData(form);
       var courses = fd.getAll("courses").join(", ");
-      if (!courses) { out.textContent = "Choose at least one subject so the right class can be suggested."; out.className = "form-status show"; return; }
+      if (!courses) { out.textContent = t("Choose at least one subject so the right class can be suggested."); out.className = "form-status show"; return; }
       if (S.formspreeId) {
         fetch("https://formspree.io/f/" + encodeURIComponent(S.formspreeId), { method: "POST", body: fd, headers: { Accept: "application/json" } })
           .then(function (r) {
             if (!r.ok) throw new Error();
             form.reset();
-            out.textContent = "Enquiry sent. You will get a reply by email or WhatsApp, usually within two days.";
+            out.textContent = t("Enquiry sent. You will get a reply by email or WhatsApp, usually within two days.");
             out.className = "form-status show";
           })
           .catch(function () {
-            out.textContent = "The enquiry did not send. Check your connection and try again, or message on WhatsApp.";
+            out.textContent = t("The enquiry did not send. Check your connection and try again, or message on WhatsApp.");
             out.className = "form-status show";
           });
       } else if (S.email) {
         var bodyTxt = "Name: " + fd.get("name") + "\nEmail: " + fd.get("email") + "\nPhone: " + (fd.get("phone") || "") + "\nFor: " + fd.get("who") + "\nSubjects: " + courses + "\nOption: " + (form.plan ? form.plan.options[form.plan.selectedIndex].text : "") + "\nHow: " + fd.get("mode") + "\n\n" + (fd.get("message") || "");
         location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent("Class enquiry – " + courses) + "&body=" + encodeURIComponent(bodyTxt);
-        out.textContent = "Your email app has opened with the enquiry filled in. Press send to finish.";
+        out.textContent = t("Your email app has opened with the enquiry filled in. Press send to finish.");
         out.className = "form-status show";
       } else {
-        out.textContent = "Online enquiries are being set up. Please check back shortly.";
+        out.textContent = t("Online enquiries are being set up. Please check back shortly.");
         out.className = "form-status show";
       }
     });
