@@ -25,7 +25,7 @@
     <a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo-mark.png" alt="" width="60" height="44"><span class="brand-name">Al Shami<small>Institute</small></span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav" aria-label="Main">
-      <ul><li><a href="courses.html">Courses</a></li><li><a href="live.html">Live classes</a></li><li><a href="recordings.html">Recordings</a></li><li><a href="about.html">About</a></li></ul>
+      <ul><li><a href="courses.html">Courses</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="live.html">Live classes</a></li><li><a href="recordings.html">Recordings</a></li><li><a href="about.html">About</a></li></ul>
       <div class="nav-actions"><a class="btn btn-primary btn-sm" href="contact.html">Enrol now</a></div>
     </nav>
   </div>
@@ -56,7 +56,10 @@
           <label><input type="checkbox" name="courses" value="islamic-studies"> Islamic Studies</label>
           <label><input type="checkbox" name="courses" value="daf"> Daf</label>
         </div></fieldset>
-      <div><label for="mode">How would you like to learn?</label><select id="mode" name="mode"><option>Live online</option><option>In person</option><option>Recorded lessons</option><option>Not sure yet</option></select></div>
+      <div class="row">
+        <div><label for="plan">Which option?</label><select id="plan" name="plan"><option value="">Not sure yet</option><option value="1to1-1">One-to-one, 1 class a week (£15)</option><option value="1to1-2">One-to-one, 2 classes a week (£25)</option><option value="1to1-3">One-to-one, 3 classes a week (£40)</option><option value="group">Group class, 2 a week (£40 a month)</option><option value="weekend">Weekend Islamic Studies (£25 a month)</option><option value="daf">Daf course, one-to-one (£10 a session)</option></select></div>
+        <div><label for="mode">How would you like to learn?</label><select id="mode" name="mode"><option>Live online</option><option>In person</option><option>Not sure yet</option></select></div>
+      </div>
       <div><label for="message">Anything else? <span class="hint">(current level, child's age, preferred times)</span></label><textarea id="message" name="message"></textarea></div>
       <button class="btn btn-primary" type="submit">Send enquiry</button>
     </form>

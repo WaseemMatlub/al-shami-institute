@@ -168,6 +168,8 @@
   var form = $("form[data-enquiry]");
   if (form) {
     var pre = new URLSearchParams(location.search).get("course");
+    var prePlan = new URLSearchParams(location.search).get("plan");
+    if (prePlan && form.plan) { form.plan.value = prePlan; }
     if (pre) $$('input[name="courses"]', form).forEach(function (c) { if (c.value.toLowerCase().indexOf(pre.toLowerCase()) === 0) c.checked = true; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -188,7 +190,7 @@
             out.className = "form-status show";
           });
       } else if (S.email) {
-        var bodyTxt = "Name: " + fd.get("name") + "\nEmail: " + fd.get("email") + "\nPhone: " + (fd.get("phone") || "") + "\nFor: " + fd.get("who") + "\nSubjects: " + courses + "\nHow: " + fd.get("mode") + "\n\n" + (fd.get("message") || "");
+        var bodyTxt = "Name: " + fd.get("name") + "\nEmail: " + fd.get("email") + "\nPhone: " + (fd.get("phone") || "") + "\nFor: " + fd.get("who") + "\nSubjects: " + courses + "\nOption: " + (form.plan ? form.plan.options[form.plan.selectedIndex].text : "") + "\nHow: " + fd.get("mode") + "\n\n" + (fd.get("message") || "");
         location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent("Class enquiry – " + courses) + "&body=" + encodeURIComponent(bodyTxt);
         out.textContent = "Your email app has opened with the enquiry filled in. Press send to finish.";
         out.className = "form-status show";
