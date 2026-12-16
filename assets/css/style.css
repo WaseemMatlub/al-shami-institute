@@ -450,3 +450,8 @@ dialog.player::backdrop{background:rgba(10,11,14,.78);backdrop-filter:blur(4px)}
 .feature-media{min-height:0;aspect-ratio:720/1104;align-self:stretch}
 .feature-media video{object-fit:cover;object-position:50% 30%}
 @media (max-width:860px){.feature{grid-template-columns:1fr}.feature-media{aspect-ratio:720/1104;max-height:none}}
+/* Vowelled Arabic needs a little more room between lines */
+[dir="rtl"] body{line-height:1.95}
+[dir="rtl"] h1,[dir="rtl"] h2{line-height:1.5}
+[dir="rtl"] h3{line-height:1.6}
+[dir="rtl"] .btn{line-height:1.4;padding-top:12px;padding-bottom:12px}

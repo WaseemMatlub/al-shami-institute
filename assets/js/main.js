@@ -14,24 +14,24 @@
   var AR = document.documentElement.lang === "ar";
   var BASE = AR ? "../" : "";
   var TR = {
-    "Close": "إغلاق", "Menu": "القائمة",
-    "New timetable coming soon": "الجدول الجديد قريباً",
-    "Class times are being finalised. Send an enquiry and you will be told as soon as a place opens in the class you want.": "يجري الآن تحديد مواعيد الدروس. أرسل استفساراً وسنُعلمك فور توفّر مكان في الدرس الذي تريده.",
-    "Reserve a place": "احجز مكانك", "All times are UK time.": "جميع الأوقات بتوقيت المملكة المتحدة.",
-    "Day": "اليوم", "Time": "الوقت", "Class": "الدرس", "Where": "المكان",
-    "Live now": "مباشر الآن", "Live class": "درس مباشر", "Now teaching:": "الدرس الحالي:", "Join the class": "انضم إلى الدرس", "Offline": "غير متصل",
-    "No class is live right now": "لا يوجد درس مباشر الآن",
-    "When a lesson starts, the video and the link to join appear here. Check the timetable below, or catch up on past lessons.": "عند بدء الدرس يظهر البث ورابط الانضمام هنا. اطّلع على الجدول أدناه، أو تابع الدروس السابقة.",
-    "Watch recordings": "شاهد التسجيلات", "See timetable": "اعرض الجدول",
-    "Qur'an": "القرآن الكريم", "Tajweed": "التجويد", "Fusha Arabic": "العربية الفصحى", "Aqeedah": "العقيدة", "Hanafi Fiqh": "الفقه الحنفي", "Seerah": "السيرة النبوية", "Akhlaq": "الأخلاق", "Maqamat & Nasheed": "المقامات والإنشاد", "Daf": "الدف",
-    "All subjects": "جميع المواد",
-    "New lessons are added after each class. Try another subject, or join the next class live.": "تُضاف دروس جديدة بعد كل درس. جرّب مادة أخرى، أو انضم إلى الدرس المباشر القادم.",
-    "Go to live classes": "انتقل إلى الدروس المباشرة",
-    "Choose at least one subject so the right class can be suggested.": "اختر مادة واحدة على الأقل لنقترح عليك الدرس المناسب.",
-    "Enquiry sent. You will get a reply by email or WhatsApp, usually within two days.": "تم إرسال استفسارك. سيصلك الرد عبر البريد الإلكتروني أو واتساب، عادةً خلال يومين.",
-    "The enquiry did not send. Check your connection and try again, or message on WhatsApp.": "لم يُرسَل الاستفسار. تحقّق من اتصالك وحاول مرة أخرى، أو راسلنا عبر واتساب.",
-    "Your email app has opened with the enquiry filled in. Press send to finish.": "فُتح تطبيق البريد وفيه استفسارك جاهزاً. اضغط «إرسال» لإتمامه.",
-    "Online enquiries are being set up. Please check back shortly.": "يجري إعداد الاستفسارات الإلكترونية. يرجى المحاولة لاحقاً."
+    "Close": "إِغْلَاق", "Menu": "القَائِمَة",
+    "New timetable coming soon": "الجَدْوَلُ الجَدِيدُ قَرِيبًا",
+    "Class times are being finalised. Send an enquiry and you will be told as soon as a place opens in the class you want.": "يَجْرِي الآنَ تَحْدِيدُ مَوَاعِيدِ الدُّرُوسِ. أَرْسِلِ اسْتِفْسَارًا وَسَنُعْلِمُكَ فَوْرَ تَوَفُّرِ مَكَانٍ فِي الدَّرْسِ الَّذِي تُرِيدُه.",
+    "Reserve a place": "احْجِزْ مَكَانَك", "All times are UK time.": "جَمِيعُ الأَوْقَاتِ بِتَوْقِيتِ المَمْلَكَةِ المُتَّحِدَة.",
+    "Day": "اليَوْم", "Time": "الوَقْت", "Class": "الدَّرْس", "Where": "المَكَان",
+    "Live now": "مُبَاشِرٌ الآن", "Live class": "دَرْسٌ مُبَاشِر", "Now teaching:": "الدَّرْسُ الحَالِيّ:", "Join the class": "انْضَمَّ إِلَى الدَّرْس", "Offline": "غَيْرُ مُتَّصِل",
+    "No class is live right now": "لَا يُوجَدُ دَرْسٌ مُبَاشِرٌ الآن",
+    "When a lesson starts, the video and the link to join appear here. Check the timetable below, or catch up on past lessons.": "عِنْدَ بَدْءِ الدَّرْسِ يَظْهَرُ البَثُّ وَرَابِطُ الانْضِمَامِ هُنَا. اطَّلِعْ عَلَى الجَدْوَلِ أَدْنَاهُ، أَوْ تَابِعِ الدُّرُوسَ السَّابِقَة.",
+    "Watch recordings": "شَاهِدِ التَّسْجِيلَات", "See timetable": "اعْرِضِ الجَدْوَل",
+    "Qur'an": "القُرْآنُ الكَرِيم", "Tajweed": "التَّجْوِيد", "Fusha Arabic": "العَرَبِيَّةُ الفُصْحَى", "Aqeedah": "العَقِيدَة", "Hanafi Fiqh": "الفِقْهُ الحَنَفِيّ", "Seerah": "السِّيرَةُ النَّبَوِيَّة", "Akhlaq": "الأَخْلَاق", "Maqamat & Nasheed": "المَقَامَاتُ وَالإِنْشَاد", "Daf": "الدُّفّ",
+    "All subjects": "جَمِيعُ المَوَادّ",
+    "New lessons are added after each class. Try another subject, or join the next class live.": "تُضَافُ دُرُوسٌ جَدِيدَةٌ بَعْدَ كُلِّ دَرْسٍ. جَرِّبْ مَادَّةً أُخْرَى، أَوِ انْضَمَّ إِلَى الدَّرْسِ المُبَاشِرِ القَادِم.",
+    "Go to live classes": "انْتَقِلْ إِلَى الدُّرُوسِ المُبَاشِرَة",
+    "Choose at least one subject so the right class can be suggested.": "اخْتَرْ مَادَّةً وَاحِدَةً عَلَى الأَقَلِّ لِنَقْتَرِحَ عَلَيْكَ الدَّرْسَ المُنَاسِب.",
+    "Enquiry sent. You will get a reply by email or WhatsApp, usually within two days.": "تَمَّ إِرْسَالُ اسْتِفْسَارِكَ. سَيَصِلُكَ الرَّدُّ عَبْرَ البَرِيدِ الإِلِكْتُرُونِيِّ أَوْ وَاتْسَاب، عَادَةً خِلَالَ يَوْمَيْن.",
+    "The enquiry did not send. Check your connection and try again, or message on WhatsApp.": "لَمْ يُرْسَلِ الاسْتِفْسَارُ. تَحَقَّقْ مِنِ اتِّصَالِكَ وَحَاوِلْ مَرَّةً أُخْرَى، أَوْ رَاسِلْنَا عَبْرَ وَاتْسَاب.",
+    "Your email app has opened with the enquiry filled in. Press send to finish.": "فُتِحَ تَطْبِيقُ البَرِيدِ وَفِيهِ اسْتِفْسَارُكَ جَاهِزًا. اضْغَطْ «إِرْسَال» لِإِتْمَامِه.",
+    "Online enquiries are being set up. Please check back shortly.": "يَجْرِي إِعْدَادُ الاسْتِفْسَارَاتِ الإِلِكْتُرُونِيَّةِ. يُرْجَى المُحَاوَلَةُ لَاحِقًا."
   };
   function t(x) { return AR && TR[x] ? TR[x] : x; }
   function asset(u) { return u && !/^(https?:)?\/\//.test(u) && u.charAt(0) !== "/" ? BASE + u : u; }
@@ -161,7 +161,7 @@
         return true;
       });
       if (!list.length) {
-        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ic">' + ICON.play + '</div><h3>' + (AR ? 'لا توجد دروس ' + (active === "all" ? "مطابقة" : "في " + esc(names[active])) + ' بعد' : 'No ' + esc(active === "all" ? "matching" : names[active]) + ' lessons yet') + '</h3><p>' + t("New lessons are added after each class. Try another subject, or join the next class live.") + '</p><div class="actions"><a class="btn btn-ghost" href="live.html">' + t("Go to live classes") + '</a></div></div>';
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ic">' + ICON.play + '</div><h3>' + (AR ? 'لَا تُوجَدُ دُرُوسٌ ' + (active === "all" ? "مُطَابِقَة" : "فِي " + esc(names[active])) + ' بَعْد' : 'No ' + esc(active === "all" ? "matching" : names[active]) + ' lessons yet') + '</h3><p>' + t("New lessons are added after each class. Try another subject, or join the next class live.") + '</p><div class="actions"><a class="btn btn-ghost" href="live.html">' + t("Go to live classes") + '</a></div></div>';
         return;
       }
       grid.innerHTML = list.map(function (r) {
