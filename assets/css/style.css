@@ -455,3 +455,6 @@ dialog.player::backdrop{background:rgba(10,11,14,.78);backdrop-filter:blur(4px)}
 [dir="rtl"] h1,[dir="rtl"] h2{line-height:1.5}
 [dir="rtl"] h3{line-height:1.6}
 [dir="rtl"] .btn{line-height:1.4;padding-top:12px;padding-bottom:12px}
+.hero-media .hero-img{object-position:74% 50%}
+@media (max-width:900px){.hero-media .hero-img{aspect-ratio:4/3;object-position:70% 45%}}
+@media (min-width:901px){.hero-media .hero-img{aspect-ratio:1/1;object-position:88% 50%}}
