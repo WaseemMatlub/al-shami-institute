@@ -58,6 +58,26 @@
     box.innerHTML = '<div class="table-scroll"><table class="schedule"><caption class="form-note" style="caption-side:bottom;text-align:left;padding-top:.75rem">All times are UK time.</caption><thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Where</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   });
 
+  /* Hide sections that only make sense once a timetable exists */
+  if (!sched.length) $$("[data-hide-if-no-schedule]").forEach(function (el) { el.hidden = true; });
+
+  /* Courses page: highlight the course in view */
+  var subnav = $("[data-subnav]");
+  if (subnav && "IntersectionObserver" in window) {
+    var links = $$("a", subnav);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) {
+          var on = l.getAttribute("href") === "#" + e.target.id;
+          l.classList.toggle("active", on);
+          if (on && l.scrollIntoView) subnav.scrollTo({ left: l.offsetLeft - 16, behavior: "smooth" });
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    $$(".course").forEach(function (c) { io.observe(c); });
+  }
+
   /* Live page */
   var live = $("[data-live]");
   if (live) {
