@@ -433,3 +433,14 @@ dialog.player::backdrop{background:rgba(10,11,14,.78);backdrop-filter:blur(4px)}
 [dir="rtl"] .faq summary::after{transform:rotate(45deg) translate(-3px,-3px)}
 @media (max-width:900px){[dir="rtl"] .float-card{right:16px}}
 .brand-name{white-space:nowrap}@media (max-width:420px){.brand-mark{height:42px}.brand-name{font-size:16px}.lang-switch{padding:8px 11px;font-size:13.5px}}
+
+/* ---------- Simplified home ---------- */
+.cards-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1040px){.cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cards-4{grid-template-columns:1fr}}
+.card-price{margin:auto 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+.card-price strong{font:700 26px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.card-price span{font-size:14px;color:var(--muted)}
+.card .more{margin-top:0}
+.hero-media img{object-position:50% 25%}
+@media (max-width:900px){.hero-media{order:0}.hero-media img{aspect-ratio:1/1;object-position:50% 20%}}
