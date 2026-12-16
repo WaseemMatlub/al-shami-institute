@@ -444,3 +444,9 @@ dialog.player::backdrop{background:rgba(10,11,14,.78);backdrop-filter:blur(4px)}
 .card .more{margin-top:0}
 .hero-media img{object-position:50% 25%}
 @media (max-width:900px){.hero-media{order:0}.hero-media img{aspect-ratio:1/1;object-position:50% 20%}}
+
+/* ---------- Class video: show the whole portrait frame ---------- */
+.feature{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+.feature-media{min-height:0;aspect-ratio:720/1104;align-self:stretch}
+.feature-media video{object-fit:cover;object-position:50% 30%}
+@media (max-width:860px){.feature{grid-template-columns:1fr}.feature-media{aspect-ratio:720/1104;max-height:none}}
