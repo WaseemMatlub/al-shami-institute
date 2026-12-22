@@ -17,11 +17,12 @@
 window.RECORDINGS = [
   {
     title: "Inside a class with Sidi Omar",
+    titleAr: "دَاخِلَ دَرْسٍ مَعَ سَيِّدِي عُمَر",
     subject: "quran",
-    date: "2026-12-01",
-    duration: "0:44",
+    duration: "0:39",
     src: "assets/video/class-glimpse.mp4",
-    poster: "assets/img/class-poster.jpg",
-    description: "A short look at a weekly study circle: reading from the mushaf, Arabic exercises and questions."
+    poster: "assets/img/class-poster.webp",
+    description: "A short, silent look at a study circle.",
+    descriptionAr: "لَمْحَةٌ قَصِيرَةٌ صَامِتَةٌ مِنْ حَلْقَةِ عِلْم."
   }
 ];

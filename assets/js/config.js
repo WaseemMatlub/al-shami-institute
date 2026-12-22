@@ -3,11 +3,9 @@
   Leave a value as "" to hide that option on the site.
 */
 window.SITE = {
-  // Where enquiry forms are sent. Create a free form at https://formspree.io and paste its ID (e.g. "xyzabcd").
-  // If left empty, the form opens the visitor's email app addressed to `email` below.
-  formspreeId: "",
-  email: "",                 // e.g. "salaam@alshamiinstitute.com"
-  whatsapp: "",              // international format, digits only, e.g. "447700900123"
+  // The enrolment form opens WhatsApp or the visitor's email app with the enquiry already written.
+  email: "omar96344@icloud.com",
+  whatsapp: "447459558868",      // international format, digits only
   instagram: "",             // full URL
   youtube: "",               // full URL of the YouTube channel
 
